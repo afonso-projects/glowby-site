@@ -1,0 +1,81 @@
+/* Glowby's own look: the colours from src/lib/theme.ts, its fonts (Fredoka and Nunito, SIL Open Font Licence), served from here so no visitor data goes to a font service. */
+@font-face { font-family: Fredoka; src: url(fonts/Fredoka_600SemiBold.ttf); font-weight: 600; font-display: swap; }
+@font-face { font-family: Nunito; src: url(fonts/Nunito_400Regular.ttf); font-weight: 400; font-display: swap; }
+@font-face { font-family: Nunito; src: url(fonts/Nunito_700Bold.ttf); font-weight: 700; font-display: swap; }
+
+:root {
+  color-scheme: light dark;
+  --bg: #FBF9FF; --surface: #FFFFFF; --soft: #F0EBFF; --ink: #1B1240; --muted: #554C7A;
+  --primary: #6C3BFF; --on-primary: #FFFFFF; --link: #5526E0; --line: #DDD5F7;
+  --sky: #CFE7FF; --cloud: #FFFFFF; --hill1: #CDEBB0; --hill2: #9FD38A;
+  --sunshine: #FFD23F; --turquoise: #14D9C4; --lime: #B6F23A; --pink: #FF5FA2;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #1B1240; --surface: #281D55; --soft: #34276B; --ink: #F4F0FF; --muted: #C7BEEA;
+    --link: #C5B4FF; --line: #43357D;
+    --sky: #140D33; --cloud: #2A2060; --hill1: #2E2668; --hill2: #3A2F7A;
+  }
+}
+
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body { margin: 0; background: var(--bg); color: var(--ink); font: 400 17px/1.6 Nunito, -apple-system, "Segoe UI", Roboto, sans-serif; }
+h1, h2, h3 { font-family: Fredoka, Nunito, sans-serif; font-weight: 600; line-height: 1.2; letter-spacing: -0.01em; }
+h1 { font-size: clamp(30px, 8vw, 44px); margin: 0; }
+h2 { font-size: 22px; margin: 1.8em 0 0.4em; }
+h3 { font-size: 18px; margin: 1.4em 0 0.2em; }
+strong, b { font-weight: 700; }
+a { color: var(--link); text-underline-offset: 3px; }
+a:focus-visible { outline: 3px solid var(--primary); outline-offset: 2px; border-radius: 8px; }
+.muted { color: var(--muted); }
+ul { padding-left: 1.3em; } li { margin: 0.25em 0; }
+
+/* Header: the app icon and name, and the three pages as pills big enough to tap. */
+.top { max-width: 760px; margin: 0 auto; padding: 14px 16px 0; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; position: relative; z-index: 1; }
+.brand { display: flex; align-items: center; gap: 10px; color: var(--ink); text-decoration: none; font: 600 24px Fredoka, sans-serif; min-height: 44px; }
+.brand img { width: 40px; height: 40px; border-radius: 10px; }
+nav { display: flex; gap: 6px; }
+nav a { display: flex; align-items: center; min-height: 44px; padding: 0 16px; border-radius: 999px; background: var(--surface); color: var(--ink); text-decoration: none; font-weight: 700; font-size: 15px; box-shadow: 0 0 0 1px var(--line); }
+nav a[aria-current="page"] { background: var(--primary); color: var(--on-primary); box-shadow: none; }
+
+/* The sky scene behind the top of every page, as in the App Store images. */
+.sky { position: relative; background: var(--sky); overflow: hidden; }
+.sky .scene { position: absolute; inset: auto 0 0 0; width: 100%; height: 100%; }
+.scene .cloud { fill: var(--cloud); } .scene .h1 { fill: var(--hill1); } .scene .h2 { fill: var(--hill2); }
+.hero { position: relative; max-width: 760px; margin: 0 auto; padding: 8px 20px 40px; display: flex; align-items: center; gap: 12px; }
+.hero .buddy { width: 112px; height: 112px; flex: none; filter: drop-shadow(0 6px 10px rgba(27, 18, 64, 0.18)); }
+.hero p { margin: 4px 0 0; }
+
+/* Content sits on a white card that overlaps the hills. */
+main { max-width: 760px; margin: -24px auto 0; padding: 0 12px; position: relative; }
+.card { background: var(--surface); border-radius: 28px; padding: 8px 22px 24px; box-shadow: 0 1px 0 var(--line), 0 10px 30px rgba(27, 18, 64, 0.08); }
+.card > :first-child { margin-top: 18px; }
+.box { background: var(--soft); border-radius: 20px; padding: 4px 18px; border-left: 6px solid var(--primary); }
+
+footer { max-width: 760px; margin: 0 auto; padding: 28px 20px 40px; text-align: center; color: var(--muted); font-size: 15px; }
+footer a { color: var(--muted); }
+
+/* Home page */
+.home .hero { flex-direction: column; text-align: center; padding: 8px 20px 64px; }
+.home .glow { position: relative; width: 220px; height: 220px; }
+.home .glow img { width: 100%; height: 100%; position: relative; }
+.home .glow::before { content: ""; position: absolute; inset: 14%; border-radius: 50%; background: radial-gradient(circle, rgba(255, 210, 63, 0.55), rgba(255, 210, 63, 0) 70%); }
+.home h1 em { font-style: normal; color: var(--primary); }
+@media (prefers-color-scheme: dark) { .home h1 em { color: #C5B4FF; } }
+.home .lead { font-size: 18px; max-width: 30em; margin: 10px auto 0; }
+.tiles { display: grid; gap: 12px; }
+.tile { display: flex; align-items: center; gap: 14px; padding: 16px 18px; min-height: 72px; background: var(--surface); border-radius: 22px; color: var(--ink); text-decoration: none; box-shadow: 0 1px 0 var(--line), 0 6px 18px rgba(27, 18, 64, 0.07); }
+.tile img { width: 52px; height: 52px; flex: none; }
+.tile b { display: block; font: 600 19px Fredoka, sans-serif; }
+.tile span { color: var(--muted); font-size: 15px; line-height: 1.4; }
+.tile::after { content: "›"; margin-left: auto; font: 600 28px Fredoka, sans-serif; color: var(--primary); }
+.facts { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin-top: 16px; padding: 0; list-style: none; }
+.facts li { margin: 0; padding: 6px 14px; border-radius: 999px; background: var(--surface); font-weight: 700; font-size: 14px; box-shadow: 0 0 0 1px var(--line); }
+.facts li::before { content: "● "; color: var(--c, var(--turquoise)); }
+
+@media (max-width: 480px) {
+  .hero { padding-bottom: 36px; }
+  .hero .buddy { width: 84px; height: 84px; }
+  .card { padding: 4px 18px 20px; border-radius: 24px; }
+}
