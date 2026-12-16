@@ -117,10 +117,10 @@ fs.writeFileSync('index.html', page({
   name: 'home', home: true, title: 'Glowby: find out what helps you sleep',
   heading: 'Find out what helps <em>you</em> sleep',
   sub: `<p class="lead">I’m a glow companion. I grow while we find out what helps you sleep, and I never shrink if you miss a day.</p>
-    <ul class="facts"><li style="--c:var(--sunshine)">14-night experiments</li><li style="--c:var(--turquoise)">Works offline</li><li style="--c:var(--lime)">Stays on your phone</li></ul>`,
+    <ul class="facts"><li style="--c:var(--sunshine)">14-night hunches</li><li style="--c:var(--turquoise)">Works offline</li><li style="--c:var(--lime)">Stays on your phone</li></ul>`,
   buddy: `<div class="glow"><div class="mascot" role="img" aria-label="Glowby, a small glow companion with two antennae"></div></div>`,
   body: `<div class="tiles">
-${tile('support.html', 'Support', 'How experiments, tuck-ins and check-ins work, and how to reach us')}
+${tile('support.html', 'Support', 'How hunches, tuck-ins and check-ins work, and how to reach us')}
 ${tile('privacy.html', 'Privacy Policy', 'Everything you enter stays on your phone. We can’t see it.')}
 ${tile('terms.html', 'Terms of Service', 'The agreement for using Glowby')}
 </div>`,
